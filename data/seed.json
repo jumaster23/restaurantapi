@@ -1,0 +1,97 @@
+{
+  "areas": [
+    {
+      "name": "Terraza",
+      "slug": "terraza",
+      "maxTables": 8,
+      "isVip": false,
+      "tables": [
+        { "number": "T01", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "T02", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "T03", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "T04", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "T05", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "T06", "capacity": 6, "tableType": "STANDARD" },
+        { "number": "T07", "capacity": 6, "tableType": "STANDARD" },
+        { "number": "T08", "capacity": 8, "tableType": "STANDARD" }
+      ]
+    },
+    {
+      "name": "Patio",
+      "slug": "patio",
+      "maxTables": 8,
+      "isVip": false,
+      "tables": [
+        { "number": "P01", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "P02", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "P03", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "P04", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "P05", "capacity": 6, "tableType": "STANDARD" },
+        { "number": "P06", "capacity": 6, "tableType": "STANDARD" },
+        { "number": "P07", "capacity": 8, "tableType": "STANDARD" }
+      ]
+    },
+    {
+      "name": "Lobby",
+      "slug": "lobby",
+      "maxTables": 8,
+      "isVip": false,
+      "tables": [
+        { "number": "L01", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "L02", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "L03", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "L04", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "L05", "capacity": 6, "tableType": "STANDARD" },
+        { "number": "L06", "capacity": 6, "tableType": "STANDARD" }
+      ]
+    },
+    {
+      "name": "Bar",
+      "slug": "bar",
+      "maxTables": 8,
+      "isVip": false,
+      "tables": [
+        { "number": "B01", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "B02", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "B03", "capacity": 2, "tableType": "STANDARD" },
+        { "number": "B04", "capacity": 4, "tableType": "STANDARD" },
+        { "number": "B05", "capacity": 4, "tableType": "STANDARD" }
+      ]
+    },
+    {
+      "name": "Salón VIP",
+      "slug": "vip",
+      "maxTables": 3,
+      "isVip": true,
+      "tables": [
+        {
+          "number": "VIP-R",
+          "capacity": 10,
+          "tableType": "CIRCULAR",
+          "isVipSpecial": false
+        },
+        {
+          "number": "VIP-A",
+          "capacity": 4,
+          "tableType": "VIP_SQUARE",
+          "isVipSpecial": true,
+          "vipPairKey": "A"
+        },
+        {
+          "number": "VIP-B",
+          "capacity": 4,
+          "tableType": "VIP_SQUARE",
+          "isVipSpecial": true,
+          "vipPairKey": "B"
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "terraza": "2x2p, 3x4p, 2x6p, 1x8p = 8 tables",
+    "patio": "2x2p, 2x4p, 2x6p, 1x8p = 7 tables",
+    "lobby": "2x2p, 2x4p, 2x6p = 6 tables",
+    "bar": "3x2p, 2x4p = 5 tables",
+    "vip": "1x10p(circular) + VIP-A(4p) + VIP-B(4p) [A+B combined=6p] = 3 tables"
+  }
+}

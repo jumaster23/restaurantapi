@@ -1,0 +1,176 @@
+{
+  "_comment": "Sample requests for the Restaurant Reservation API. Replace dates with future dates when testing.",
+  "reservations": [
+    {
+      "_case": "Standard reservation for 2 — Bar area, peak hour",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Carlos Méndez",
+        "guestPhone": "+1-809-555-0101",
+        "guestEmail": "carlos@email.com",
+        "partySize": 2,
+        "date": "2026-03-15",
+        "startTime": "20:00",
+        "durationMins": 90,
+        "tableIds": ["<bar-table-id-2p>"],
+        "isVip": false
+      }
+    },
+    {
+      "_case": "Standard reservation for 4 — Terraza, peak hour",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Familia Rodríguez",
+        "guestPhone": "+1-809-555-0202",
+        "partySize": 4,
+        "date": "2026-03-15",
+        "startTime": "19:30",
+        "durationMins": 90,
+        "tableIds": ["<terraza-table-id-4p>"],
+        "isVip": false
+      }
+    },
+    {
+      "_case": "Party of 7 — must be assigned to table of capacity 8",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Grupo Torres",
+        "guestPhone": "+1-809-555-0303",
+        "partySize": 7,
+        "date": "2026-03-15",
+        "startTime": "20:30",
+        "durationMins": 90,
+        "tableIds": ["<terraza-or-patio-table-id-8p>"],
+        "isVip": false,
+        "_note": "Table must have capacity >= 8 or API returns 422"
+      }
+    },
+    {
+      "_case": "Party of 9 — must find table of capacity 10 (VIP circular)",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Cumpleaños García",
+        "guestPhone": "+1-809-555-0404",
+        "partySize": 9,
+        "date": "2026-03-16",
+        "startTime": "21:00",
+        "durationMins": 90,
+        "tableIds": ["<vip-circular-table-id>"],
+        "isVip": false,
+        "_note": "Only VIP circular (10p) or 10p+ table can accommodate this group"
+      }
+    },
+    {
+      "_case": "VIP reservation for 6 — combined tables A+B",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Ejecutivos Corporativos",
+        "guestPhone": "+1-809-555-0505",
+        "guestEmail": "corp@empresa.com",
+        "partySize": 6,
+        "date": "2026-03-16",
+        "startTime": "20:00",
+        "durationMins": 120,
+        "tableIds": ["<vip-A-table-id>", "<vip-B-table-id>"],
+        "isVip": true,
+        "notes": "Corporate dinner, request champagne on arrival",
+        "_note": "Combined VIP-A + VIP-B = 6p. durationMins 120 only allowed for VIP"
+      }
+    },
+    {
+      "_case": "Cancel and re-book same table",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Cancel existing reservation",
+          "endpoint": "PATCH /reservations/{id}/status",
+          "body": { "status": "CANCELLED" }
+        },
+        {
+          "step": 2,
+          "action": "Create new reservation on same table/time",
+          "endpoint": "POST /reservations",
+          "body": {
+            "guestName": "Ana Pérez",
+            "guestPhone": "+1-809-555-0606",
+            "partySize": 4,
+            "date": "2026-03-15",
+            "startTime": "20:00",
+            "durationMins": 90,
+            "tableIds": ["<same-table-id>"],
+            "isVip": false,
+            "_note": "Should succeed because previous reservation was cancelled"
+          }
+        }
+      ]
+    }
+  ],
+  "availability_checks": [
+    {
+      "_case": "Check any area for party of 7 at peak time",
+      "endpoint": "GET /availability?date=2026-03-15&partySize=7&startTime=20:00&areaPreference=ANY"
+    },
+    {
+      "_case": "Check VIP area for party of 6",
+      "endpoint": "GET /availability?date=2026-03-16&partySize=6&startTime=20:00&areaPreference=VIP"
+    },
+    {
+      "_case": "Check Terraza for party of 4",
+      "endpoint": "GET /availability?date=2026-03-15&partySize=4&startTime=19:00&areaPreference=TERRACE"
+    }
+  ],
+  "error_scenarios": [
+    {
+      "_case": "Attempt reservation in the past — expect 422",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Test Past",
+        "partySize": 2,
+        "date": "2020-01-01",
+        "startTime": "20:00",
+        "durationMins": 90,
+        "tableIds": ["<any-table-id>"],
+        "isVip": false
+      },
+      "expectedStatus": 422
+    },
+    {
+      "_case": "Attempt to add table to VIP beyond max 3 — expect 409",
+      "endpoint": "POST /areas/{vip-area-id}/tables",
+      "body": {
+        "number": "VIP-X",
+        "capacity": 4,
+        "tableType": "VIP_SQUARE"
+      },
+      "expectedStatus": 409
+    },
+    {
+      "_case": "Double-booking same table — expect 409",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Conflicting Guest",
+        "partySize": 4,
+        "date": "2026-03-15",
+        "startTime": "20:00",
+        "durationMins": 90,
+        "tableIds": ["<already-booked-table-id>"],
+        "isVip": false
+      },
+      "expectedStatus": 409
+    },
+    {
+      "_case": "120 min duration on non-VIP reservation — expect 400",
+      "endpoint": "POST /reservations",
+      "body": {
+        "guestName": "Invalid Duration",
+        "partySize": 4,
+        "date": "2026-03-17",
+        "startTime": "19:00",
+        "durationMins": 120,
+        "tableIds": ["<non-vip-table-id>"],
+        "isVip": false
+      },
+      "expectedStatus": 400
+    }
+  ]
+}
